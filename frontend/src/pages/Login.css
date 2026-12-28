@@ -1,0 +1,139 @@
+.login-page {
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  background: #090812;
+  color: #fff;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px;
+  background: #151321;
+  border: 1px solid #302744;
+  border-radius: 18px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+}
+
+.login-brand {
+  display: block;
+  text-align: center;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  margin-bottom: 40px;
+}
+
+.login-brand span {
+  color: #b58aff;
+}
+
+.login-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-heading > span {
+  color: #b58aff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.login-heading h1 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.login-heading p {
+  color: #aaa4ba;
+  font-size: 14px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-card form label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+
+.login-card form input {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 22px;
+  background: #0e0c19;
+  border: 1px solid #39314c;
+  border-radius: 8px;
+  color: white;
+  outline: none;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.login-card form input:focus {
+  border-color: #a978ff;
+}
+
+.login-card form input::placeholder {
+  color: #777185;
+}
+
+.login-card form button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 5px;
+  background: linear-gradient(135deg, #a978ff, #7544df);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-card form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(137, 85, 230, 0.3);
+}
+
+.login-switch {
+  text-align: center;
+  color: #aaa4ba;
+  font-size: 13px;
+  margin-top: 25px;
+}
+
+.login-switch a {
+  color: #b58aff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-home {
+  display: block;
+  margin: 22px auto 0;
+  background: transparent;
+  border: none;
+  color: #aaa4ba;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.back-home:hover {
+  color: white;
+}
+
+@media (max-width: 500px) {
+  .login-card {
+    padding: 30px 22px;
+  }
+}

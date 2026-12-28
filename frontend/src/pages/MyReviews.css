@@ -1,0 +1,166 @@
+.my-reviews-page {
+  min-height: 100vh;
+  padding: 45px 6%;
+  background: #0b1026;
+  color: #fff;
+}
+
+.my-reviews-header {
+  margin-bottom: 30px;
+}
+
+.my-reviews-subtitle {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.my-reviews-header h1 {
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.my-reviews-header > p:last-child {
+  color: #aab0cc;
+}
+
+.my-reviews-summary {
+  display: inline-block;
+  min-width: 150px;
+  padding: 20px 25px;
+  margin-bottom: 30px;
+  background: #1b2348;
+  border: 1px solid #343d70;
+  border-radius: 14px;
+}
+
+.my-reviews-summary h2 {
+  color: #a78bfa;
+  font-size: 30px;
+  margin: 0 0 5px;
+}
+
+.my-reviews-summary p {
+  color: #c4c9df;
+  margin: 0;
+}
+
+.my-reviews-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.my-review-card {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  background: #171f40;
+  border: 1px solid #30395f;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.my-review-card:hover {
+  transform: translateY(-4px);
+  border-color: #9270ee;
+}
+
+.my-review-poster {
+  width: 110px;
+  min-width: 110px;
+  height: 155px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #252e54;
+}
+
+.my-review-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-review-poster {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.my-review-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.my-review-content h3 {
+  font-size: 19px;
+  margin: 5px 0 12px;
+}
+
+.my-review-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.my-review-details span {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #292f59;
+  color: #c5b5ff;
+  font-size: 12px;
+}
+
+.my-review-comment {
+  color: #d4d7e8;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.my-review-content small {
+  color: #929bbd;
+}
+
+.my-reviews-empty {
+  padding: 45px 20px;
+  text-align: center;
+  background: #171f40;
+  border: 1px solid #30395f;
+  border-radius: 15px;
+}
+
+.my-reviews-empty p {
+  color: #aab0cc;
+}
+
+.my-reviews-empty button {
+  padding: 10px 20px;
+  margin-top: 12px;
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .my-reviews-page {
+    padding: 30px 18px;
+  }
+
+  .my-review-card {
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .my-review-poster {
+    width: 85px;
+    min-width: 85px;
+    height: 125px;
+  }
+}

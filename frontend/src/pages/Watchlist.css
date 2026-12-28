@@ -1,0 +1,146 @@
+.watchlist-page {
+  min-height: 75vh;
+  padding: 70px 7%;
+  background: #090812;
+  color: #fff;
+}
+
+.watchlist-heading {
+  margin-bottom: 45px;
+}
+
+.watchlist-heading > span {
+  color: #b58aff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.watchlist-heading h1 {
+  font-size: clamp(35px, 5vw, 52px);
+  margin: 15px 0;
+}
+
+.watchlist-heading p {
+  color: #aaa4ba;
+  font-size: 15px;
+}
+
+.empty-watchlist {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #151321;
+  border: 1px solid #292438;
+  border-radius: 16px;
+  padding: 35px 20px;
+}
+
+.empty-watchlist div {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.empty-watchlist h2 {
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.empty-watchlist p {
+  color: #aaa4ba;
+  margin-bottom: 25px;
+}
+
+.empty-watchlist button {
+  padding: 13px 22px;
+  background: linear-gradient(135deg, #a978ff, #7544df);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.watchlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.watchlist-card {
+  overflow: hidden;
+  background: #151321;
+  border: 1px solid #292438;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.watchlist-card:hover {
+  transform: translateY(-5px);
+  border-color: #9865ec;
+}
+
+.watchlist-card > img,
+.watchlist-placeholder {
+  width: 100%;
+  height: 340px;
+  object-fit: contain;
+  display: block;
+  background: #100e1b;
+}
+
+.watchlist-placeholder {
+  display: grid;
+  place-items: center;
+  font-size: 55px;
+}
+
+.watchlist-info {
+  padding: 20px;
+}
+
+.watchlist-info h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.watchlist-info p {
+  color: #aaa4ba;
+  font-size: 13px;
+  margin-bottom: 9px;
+}
+
+.watchlist-info button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background: #2b1d40;
+  color: #d5baff;
+  border: 1px solid #6842a8;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.watchlist-info button:hover {
+  background: #8050d6;
+  color: white;
+}
+
+@media (max-width: 800px) {
+  .watchlist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 500px) {
+  .watchlist-page {
+    padding: 45px 5%;
+  }
+
+  .watchlist-grid {
+    grid-template-columns: 1fr;
+  }
+}
