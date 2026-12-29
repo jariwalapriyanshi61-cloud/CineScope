@@ -44,44 +44,67 @@ async function seedUsers() {
 
     const hashedPassword = await bcrypt.hash("123456", 12);
 
-    // Get existing emails so no user is overwritten
-    const existingUsers = await User.find({}, { email: 1 });
-    const existingEmails = new Set(
-      existingUsers.map(user => user.email.toLowerCase())
-    );
-
     let added = 0;
-
-    // Find next available demo email number
-    let number = 1;
+    let updated = 0;
+    let skipped = 0;
 
     for (const name of demoUsers) {
-      let email;
 
-      do {
-        email = `demo${number}@cinescope.com`;
-        number++;
-      } while (existingEmails.has(email));
+      const firstName = name.split(" ")[0].toLowerCase();
+      const email = `${firstName}@gmail.com`;
 
-      await User.create({
-        name,
-        email,
-        password: hashedPassword,
-        role: "user",
-        profileImage: "",
-        bio: "Movie lover | CineScope community member",
-        isActive: true
+      const existingUser = await User.findOne({
+        name: name
       });
 
-      existingEmails.add(email);
-      added++;
+      if (existingUser) {
 
-      console.log(`Added: ${name} - ${email}`);
+        const duplicate = await User.findOne({
+          email: email,
+          _id: { $ne: existingUser._id }
+        });
+
+        if (duplicate) {
+          console.log(`Email already used: ${email}`);
+          skipped++;
+          continue;
+        }
+
+        existingUser.email = email;
+        await existingUser.save();
+
+        console.log(`Updated: ${name} -> ${email}`);
+        updated++;
+
+      } else {
+
+        const emailExists = await User.findOne({ email });
+
+        if (emailExists) {
+          console.log(`Already Exists: ${email}`);
+          skipped++;
+          continue;
+        }
+
+        await User.create({
+          name,
+          email,
+          password: hashedPassword,
+          role: "user",
+          profileImage: "",
+          bio: "Movie lover | CineScope community member",
+          isActive: true
+        });
+
+        console.log(`Added: ${name} -> ${email}`);
+        added++;
+      }
     }
 
     console.log("--------------------------------");
-    console.log(`${added} NEW USERS ADDED SUCCESSFULLY!`);
-    console.log("Password for all new users: 123456");
+    console.log(`${added} NEW USERS ADDED`);
+    console.log(`${updated} USER EMAILS UPDATED`);
+    console.log(`${skipped} USERS SKIPPED`);
     console.log("--------------------------------");
 
   } catch (error) {
